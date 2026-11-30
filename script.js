@@ -3,6 +3,53 @@
   var WHATSAPP = '12369927065';
   var EMAIL = 'info@cleanupexperience.ca';
 
+  
+  // Google Analytics 4 - Event tracking
+  function trackEvent(eventName, parameters) {
+    if (typeof window.gtag !== 'function') return;
+
+    window.gtag('event', eventName, Object.assign({
+      transport_type: 'beacon'
+    }, parameters || {}));
+  }
+
+  // Identify where the contact link was clicked
+  function getLinkLocation(link) {
+    if (link.closest('.wa-float')) return 'floating_whatsapp';
+    if (link.closest('.site-header')) return 'header';
+    if (link.closest('.hero')) return 'hero';
+    if (link.closest('.contact-list')) return 'contact_section';
+    if (link.closest('#quote')) return 'quote_section';
+    if (link.closest('.site-footer')) return 'footer';
+
+    return 'other';
+  }
+
+  // Track WhatsApp, phone and email links
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+
+    var href = link.getAttribute('href') || '';
+    var eventName = '';
+
+    if (/wa\.me\//i.test(href) ||
+        /api\.whatsapp\.com/i.test(href)) {
+      eventName = 'whatsapp_click';
+    } else if (href.indexOf('tel:') === 0) {
+      eventName = 'phone_click';
+    } else if (href.indexOf('mailto:') === 0) {
+      eventName = 'email_click';
+    }
+
+    if (eventName) {
+      trackEvent(eventName, {
+        link_location: getLinkLocation(link)
+      });
+    }
+  });
+
+
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('main-nav');
@@ -54,6 +101,16 @@
       return;
     }
     var f = form.elements;
+
+    
+  // Track quote request initiation
+  trackEvent('quote_request_started', {
+    contact_method: channel,
+    service_type: f.service.value,
+    property_size: f.size.value,
+    frequency: f.frequency.value
+  });
+
     var date = f.date.value ? new Date(f.date.value + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : 'Flexible';
     var lines = [
       'Hi CleanUp Experience! I would like a free quote.',
