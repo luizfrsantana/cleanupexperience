@@ -146,7 +146,15 @@ trackEvent('quote_request_submitted', {
       'Size: ' + f.size.value,
       'Frequency: ' + f.frequency.value,
       'Preferred date: ' + date,
-      'Area: ' + (f.area.value.trim() || '-')
+      'Area: ' + (f.area.value.trim() || '-'),
+      'Move-out checklist: ' + f.moveout_checklist.value,
+      'Square footage: ' + (f.sqm.value ? f.sqm.value + ' m²' : '-'),
+      'Bedrooms: ' + (f.bedrooms.value || '-'),
+      'Bathrooms: ' + (f.bathrooms.value || '-'),
+      'Balcony: ' + f.balcony.value,
+      'Windows with glass: ' + (f.glass_windows.value || '-'),
+      'Other glass in the home: ' + f.other_glass.value,
+      'Blinds to clean: ' + f.blinds.value
     ];
     if (f.details.value.trim()) lines.push('', 'Details: ' + f.details.value.trim());
     var text = lines.join('\n');
