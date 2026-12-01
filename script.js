@@ -53,6 +53,18 @@
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('main-nav');
+  // Track navigation clicks
+if (nav) {
+  nav.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+
+    trackEvent('navigation_click', {
+      link_text: (link.textContent || '').trim().slice(0, 50),
+      link_url: link.getAttribute('href') || ''
+    });
+  });
+}
 
   // Header shadow on scroll
   function onScroll() { header.classList.toggle('scrolled', window.scrollY > 10); }
@@ -69,15 +81,29 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  // "Get a quote" on a service card pre-selects that service in the form
-  var serviceSelect = document.getElementById('q-service');
-  document.querySelectorAll('[data-service]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var value = link.getAttribute('data-service');
-      Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.text === value) serviceSelect.value = o.value; });
-      setTimeout(function () { document.getElementById('q-name').focus({ preventScroll: true }); }, 500);
+// "Get a quote" on a service card pre-selects that service in the form
+var serviceSelect = document.getElementById('q-service');
+
+document.querySelectorAll('[data-service]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    var value = link.getAttribute('data-service');
+
+    // Track service CTA click
+    trackEvent('service_cta_click', {
+      service_type: value,
+      link_location: getLinkLocation(link)
     });
+
+    // Preserve existing service selection
+    Array.prototype.forEach.call(serviceSelect.options, function (o) {
+      if (o.text === value) serviceSelect.value = o.value;
+    });
+
+    setTimeout(function () {
+      document.getElementById('q-name').focus({ preventScroll: true });
+    }, 500);
   });
+});
 
   // Don't allow picking a date in the past
   var dateInput = document.getElementById('q-date');
@@ -103,13 +129,13 @@
     var f = form.elements;
 
     
-  // Track quote request initiation
-  trackEvent('quote_request_started', {
-    contact_method: channel,
-    service_type: f.service.value,
-    property_size: f.size.value,
-    frequency: f.frequency.value
-  });
+// Track successful quote form submission
+trackEvent('quote_request_submitted', {
+  contact_method: channel,
+  service_type: f.service.value,
+  property_size: f.size.value,
+  frequency: f.frequency.value
+});
 
     var date = f.date.value ? new Date(f.date.value + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : 'Flexible';
     var lines = [
