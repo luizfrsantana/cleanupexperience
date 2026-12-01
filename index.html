@@ -530,6 +530,60 @@
               </select>
             </div>
           </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="q-moveout">Does the property have a move-out checklist (lista de entrega)?</label>
+              <select id="q-moveout" name="moveout_checklist">
+                <option>Not sure</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not applicable</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-m2">Square footage (m²)</label>
+              <input id="q-m2" name="sqm" type="number" min="1" inputmode="numeric" placeholder="e.g. 80">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="q-bedrooms">Number of bedrooms</label>
+              <input id="q-bedrooms" name="bedrooms" type="number" min="0" inputmode="numeric" placeholder="e.g. 2">
+            </div>
+            <div class="field">
+              <label for="q-bathrooms">Number of bathrooms</label>
+              <input id="q-bathrooms" name="bathrooms" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="q-balcony">Does it have a balcony?</label>
+              <select id="q-balcony" name="balcony">
+                <option>No</option>
+                <option>Yes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-windows">How many windows with glass?</label>
+              <input id="q-windows" name="glass_windows" type="number" min="0" inputmode="numeric" placeholder="e.g. 10">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="q-glass">Is there other glass in the home (doors, shower doors, mirrors)?</label>
+              <select id="q-glass" name="other_glass">
+                <option>No</option>
+                <option>Yes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-blinds">Are there blinds to clean?</label>
+              <select id="q-blinds" name="blinds">
+                <option>No</option>
+                <option>Yes</option>
+              </select>
+            </div>
+          </div>
           <div class="field">
             <label for="q-details">Anything else we should know?</label>
             <textarea id="q-details" name="details" placeholder="Bathrooms, pets, parking, access instructions, special requests…"></textarea>
