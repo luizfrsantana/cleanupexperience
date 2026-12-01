@@ -133,7 +133,7 @@ document.querySelectorAll('[data-service]').forEach(function (link) {
 trackEvent('quote_request_submitted', {
   contact_method: channel,
   service_type: f.service.value,
-  property_size: f.size.value,
+  property_size: f.bedrooms.value + ' / ' + f.bathrooms.value,
   frequency: f.frequency.value
 });
 
@@ -143,14 +143,13 @@ trackEvent('quote_request_submitted', {
       '',
       'Name: ' + f.name.value.trim(),
       'Service: ' + f.service.value,
-      'Size: ' + f.size.value,
       'Frequency: ' + f.frequency.value,
       'Preferred date: ' + date,
       'Area: ' + (f.area.value.trim() || '-'),
       'Move-out checklist: ' + f.moveout_checklist.value,
       'Square footage: ' + (f.sqm.value ? f.sqm.value + ' m²' : '-'),
-      'Bedrooms: ' + (f.bedrooms.value || '-'),
-      'Bathrooms: ' + (f.bathrooms.value || '-'),
+      'Bedrooms: ' + f.bedrooms.value,
+      'Bathrooms: ' + f.bathrooms.value,
       'Balcony: ' + f.balcony.value,
       'Windows with glass: ' + (f.glass_windows.value || '-'),
       'Other glass in the home: ' + f.other_glass.value,
