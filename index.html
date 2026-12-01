@@ -502,16 +502,26 @@
               </select>
             </div>
             <div class="field">
-              <label for="q-size">Size of the space</label>
-              <select id="q-size" name="size">
-                <option>Studio</option>
-                <option>1 bedroom</option>
-                <option selected>2 bedrooms</option>
-                <option>3 bedrooms</option>
-                <option>4+ bedrooms</option>
-                <option>Office / commercial space</option>
-                <option>Other</option>
-              </select>
+              <label for="q-bedrooms">Size of the space</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <select id="q-bedrooms" name="bedrooms" aria-label="Number of bedrooms">
+                  <option>Studio</option>
+                  <option>1 bedroom</option>
+                  <option selected>2 bedrooms</option>
+                  <option>3 bedrooms</option>
+                  <option>4 bedrooms</option>
+                  <option>5+ bedrooms</option>
+                  <option>Office / commercial space</option>
+                </select>
+                <select id="q-bathrooms" name="bathrooms" aria-label="Number of bathrooms">
+                  <option>1 bathroom</option>
+                  <option>1.5 bathrooms</option>
+                  <option>2 bathrooms</option>
+                  <option>2.5 bathrooms</option>
+                  <option>3 bathrooms</option>
+                  <option>3+ bathrooms</option>
+                </select>
+              </div>
             </div>
           </div>
           <div class="form-row">
@@ -543,16 +553,6 @@
             <div class="field">
               <label for="q-m2">Square footage (m²)</label>
               <input id="q-m2" name="sqm" type="number" min="1" inputmode="numeric" placeholder="e.g. 80">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="q-bedrooms">Number of bedrooms</label>
-              <input id="q-bedrooms" name="bedrooms" type="number" min="0" inputmode="numeric" placeholder="e.g. 2">
-            </div>
-            <div class="field">
-              <label for="q-bathrooms">Number of bathrooms</label>
-              <input id="q-bathrooms" name="bathrooms" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 1">
             </div>
           </div>
           <div class="form-row">
