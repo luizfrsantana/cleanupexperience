@@ -147,7 +147,7 @@ trackEvent('quote_request_submitted', {
       'Preferred date: ' + date,
       'Area: ' + (f.area.value.trim() || '-'),
       'Move-out checklist: ' + f.moveout_checklist.value,
-      'Square footage: ' + (f.sqm.value ? f.sqm.value + ' m²' : '-'),
+      'Square footage: ' + (f.sqft.value ? f.sqft.value + ' sq. ft.' : '-'),
       'Bedrooms: ' + f.bedrooms.value,
       'Bathrooms: ' + f.bathrooms.value,
       'Balcony: ' + f.balcony.value,
